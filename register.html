@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — MAGMA 2026 | PHANTOM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #050303;
+      --bg-card: rgba(20, 11, 8, 0.88);
+      --border-subtle: rgba(255, 138, 43, 0.18);
+      --ember: #ff5500;
+      --ember-bright: #ff8c1a;
+      --gold: #ffc266;
+      --crimson: #b91c1c;
+      --text-primary: #fff7ed;
+      --text-secondary: #e2cfc2;
+      --text-muted: #a68f80;
+      --shadow-glow: 0 24px 60px rgba(0, 0, 0, 0.82), 0 0 42px rgba(255, 85, 0, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 82% 14%, rgba(255, 106, 0, 0.2) 0%, transparent 38%),
+        radial-gradient(circle at 14% 22%, rgba(185, 28, 28, 0.15) 0%, transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(234, 88, 12, 0.15) 0%, transparent 48%),
+        linear-gradient(180deg, #050303 0%, #0d0705 52%, #060303 100%);
+      pointer-events: none;
+    }
+
+    #emberCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    .container {
+      width: min(960px, 94vw);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 4, 3, 0.85);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--ember));
+      box-shadow: 0 0 14px var(--ember);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 138, 43, 0.08);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 194, 102, 0.28);
+      padding: 8px 18px;
+      font-size: 0.86rem;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 138, 43, 0.16);
+      border-color: rgba(255, 194, 102, 0.52);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7a18 0%, #ff4500 52%, #b91c1c 100%);
+      color: #fff7ed;
+      padding: 8px 18px;
+      font-size: 0.86rem;
+      box-shadow: 0 8px 22px rgba(255, 85, 0, 0.36);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(255, 85, 0, 0.52);
+    }
+
+    .page-header {
+      margin: 28px 0 22px;
+      padding: 24px 28px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--ember);
+      box-shadow: var(--shadow-glow);
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.65rem, 3.6vw, 2.45rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff7ed 15%, #ffc266 55%, #ff5500 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .page-sub {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .selected-reminder {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 85, 0, 0.14);
+      border: 1px solid rgba(255, 194, 102, 0.32);
+      color: var(--gold);
+      font-size: 0.86rem;
+    }
+
+    .selected-reminder.visible {
+      display: inline-block;
+    }
+
+    .form-shell {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 140, 26, 0.34);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-glow);
+      margin-bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .form-frame-wrap {
+      width: 100%;
+      max-width: 700px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(255, 194, 102, 0.25);
+    }
+
+    .google-form-iframe {
+      display: block;
+      width: 100%;
+      height: 1255px;
+      border: 0;
+    }
+
+    .form-footer-note {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .form-footer-note a {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 22px 0 34px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <canvas id="emberCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand-mini">
+        <span class="brand-dot"></span>
+        <span>MAGMA 2026</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="index.html" class="btn btn-ghost">← Back to Cover Page</a>
+        <a
+          href="https://docs.google.com/forms/d/e/1FAIpQLScKZhFwO39cEuwYNVhT22zi23RGtllGJqc7BJV5027uFPDKwQ/viewform"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary"
+        >
+          Open Form in New Tab ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <div class="eyebrow">Department of MBA • Srinivas University, City Campus, Pandeshwar</div>
+      <h1 class="page-title">MAGMA 2026 Registration</h1>
+      <p class="page-sub">Theme: <strong>PHANTOM — “Beyond what meets the eye”</strong> • Dec 17 &amp; 18</p>
+      <div class="selected-reminder" id="selectedReminder"></div>
+    </section>
+
+    <section class="form-shell" aria-label="Google Registration Form">
+      <div class="form-frame-wrap">
+        <iframe
+          class="google-form-iframe"
+          src="https://docs.google.com/forms/d/e/1FAIpQLScKZhFwO39cEuwYNVhT22zi23RGtllGJqc7BJV5027uFPDKwQ/viewform?embedded=true"
+          width="640"
+          height="1255"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+          title="MAGMA 2026 Registration Google Form"
+        >
+          Loading…
+        </iframe>
+      </div>
+      <p class="form-footer-note">
+        Having trouble viewing the embedded form?
+        <a
+          href="https://docs.google.com/forms/d/e/1FAIpQLScKZhFwO39cEuwYNVhT22zi23RGtllGJqc7BJV5027uFPDKwQ/viewform"
+          target="_blank"
+          rel="noopener"
+        >
+          Click here to open the Google Form directly
+        </a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>MAGMA 2026 — PHANTOM</strong> • Department of MBA, Srinivas University, City Campus, Pandeshwar • Dec 17 &amp; 18
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const eventsParam = params.get('events');
+      if (eventsParam && eventsParam.trim()) {
+        const reminder = document.getElementById('selectedReminder');
+        reminder.textContent = 'Events you picked on cover page: ' + eventsParam;
+        reminder.classList.add('visible');
+      }
+
+      const canvas = document.getElementById('emberCanvas');
+      const ctx = canvas.getContext('2d');
+      let embers = [];
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      for (let i = 0; i < 36; i++) {
+        embers.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 2 + 0.8,
+          vy: -(Math.random() * 0.45 + 0.2),
+          vx: (Math.random() - 0.5) * 0.25,
+          a: Math.random() * 0.6 + 0.16,
+          gold: Math.random() > 0.55
+        });
+      }
+
+      function animateEmbers() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        embers.forEach((p) => {
+          p.y += p.vy;
+          p.x += p.vx;
+          if (p.y < -10) {
+            p.y = canvas.height + 10;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold
+            ? `rgba(255, 194, 102, ${p.a})`
+            : `rgba(255, 88, 12, ${p.a})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(animateEmbers);
+      }
+      animateEmbers();
+    })();
+  </script>
+</body>
+</html>
